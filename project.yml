@@ -1,0 +1,50 @@
+name: PhotoFilter
+options:
+  bundleIdPrefix: com.yourname
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.4"
+  createIntermediateGroups: true
+  groupOrdering:
+    - order: [App, Views, ViewModel, Model]
+
+targets:
+  PhotoFilter:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: PhotoFilter
+        createIntermediateGroups: true
+    info:
+      path: PhotoFilter/Info.plist
+      properties:
+        CFBundleDisplayName: PhotoFilter
+        UILaunchScreen:
+          UIColorName: "SystemBackground"
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSPhotoLibraryUsageDescription: >
+          PhotoFilter needs read access to your photo library so you can select
+          photos to edit.
+        NSPhotoLibraryAddUsageDescription: >
+          PhotoFilter needs write access to save your edited photos back to the
+          camera roll.
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.PhotoFilter
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_STRICT_CONCURRENCY: complete
+      debug:
+        DEBUG_INFORMATION_FORMAT: dwarf
+        SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+      release:
+        DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+        SWIFT_OPTIMIZATION_LEVEL: "-O"
+        VALIDATE_PRODUCT: YES

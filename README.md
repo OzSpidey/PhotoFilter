@@ -8,11 +8,11 @@ A lightweight iOS photo-editing app built with **SwiftUI**, **Core Image**, and 
 
 | Feature | Details |
 |---|---|
-| Photo picker | `PhotosUI.PhotosPicker` (wraps `PHPickerViewController`) — no full library access required |
+| Photo picker | `PhotosUI.PhotosPicker` (wraps `PHPickerViewController`), no full library access required |
 | Filter pipeline | 5 Core Image filters: Brightness · Contrast · Vivid (saturation) · Vignette · Custom Sepia |
-| Preview strip | Horizontally scrollable thumbnail row — all previews rendered concurrently on load |
+| Preview strip | Horizontally scrollable thumbnail row, all previews rendered concurrently on load |
 | Sliders | Per-filter intensity sliders; slider drag is coalesced into a single undo step |
-| Undo / Redo | Command pattern (`FilterCommand` protocol) — unlimited history |
+| Undo / Redo | Command pattern (`FilterCommand` protocol), unlimited history |
 | Save | `PHPhotoLibrary.performChanges` writes the rendered `UIImage` to the camera roll |
 | Async processing | All CIContext rendering runs on detached `Task` workers (Metal-backed); main thread never blocked |
 
@@ -25,11 +25,11 @@ PhotoFilter/
 ├── App/
 │   └── PhotoFilterApp.swift          @main entry point
 ├── Views/
-│   ├── ContentView.swift             Root view — navigation, toolbar, layout
+│   ├── ContentView.swift             Root view, navigation, toolbar, layout
 │   ├── FilterPreviewStrip.swift      Horizontal thumbnail scroll + FilterThumbnailStyle ViewModifier
 │   └── FilterControlPanel.swift      Per-filter sliders + SliderRow component
 ├── ViewModel/
-│   └── PhotoEditorViewModel.swift    @MainActor MVVM hub — filter state, undo stack, save
+│   └── PhotoEditorViewModel.swift    @MainActor MVVM hub, filter state, undo stack, save
 └── Model/
     ├── FilterPipeline.swift          CIFilter chain; Metal CIContext; async apply/applyPreset
     └── CIFilterExtension.swift       PhotoFilter enum, FilterParameters struct, orientation helper
@@ -53,19 +53,19 @@ FilterPipeline.apply(parameters:to:)   [Task.detached / Metal GPU]
 viewModel.renderedImage  →  ContentView re-renders
 ```
 
-### Undo / redo — command pattern
+### Undo / redo, command pattern
 
 `FilterCommand` is a two-value struct (`previousState`, `nextState`), both of type `FilterParameters`. The ViewModel holds two `[ParameterChangeCommand]` stacks.
 
-- **Slider drag** — `beginSliderEdit()` snapshots the baseline; `endSliderEdit()` pushes one coalesced command for the entire gesture, keeping the history short.
-- **Filter selection / reset** — `commit {}` records an instant command.
+- **Slider drag**, `beginSliderEdit()` snapshots the baseline; `endSliderEdit()` pushes one coalesced command for the entire gesture, keeping the history short.
+- **Filter selection / reset**, `commit {}` records an instant command.
 
 ### Custom Sepia filter
 
 Rather than the stock `CISepiaTone`, the pipeline uses a two-stage approach:
 
-1. `CIColorControls` — partial desaturation proportional to intensity.
-2. `CIColorMatrix` — hand-tuned per-channel scaling (R: 1.0, G: reduced, B: heavily reduced) plus a warm additive bias on R and G channels.
+1. `CIColorControls`, partial desaturation proportional to intensity.
+2. `CIColorMatrix`, hand-tuned per-channel scaling (R: 1.0, G: reduced, B: heavily reduced) plus a warm additive bias on R and G channels.
 
 This produces a warmer, more cinematic tone with a controllable strength.
 
